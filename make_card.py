@@ -11,7 +11,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-DONOR = "assets/cast-gasparyan.jpg"          # донор багета, 588x1056
+DONOR = "assets/_frame-donor.jpg"            # донор багета (кадр со слайда), 588x1056
 FRAME = (23, 11, 560, 1023)                  # золотая линия багета
 INNER = (27, 16, 556, 1018)                  # поле внутри багета
 
