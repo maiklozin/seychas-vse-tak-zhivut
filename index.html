@@ -109,7 +109,7 @@ body{
 body::before{
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
   background:
-    linear-gradient(rgba(11,7,9,.34),rgba(11,7,9,.34)),
+    linear-gradient(rgba(11,7,9,.30),rgba(11,7,9,.30)),
     var(--ink) url("assets/oak.jpg") center/cover no-repeat;
 }
 img{max-width:100%; height:auto; display:block}
@@ -137,7 +137,10 @@ h2.title{
 .rule.left::before{display:none}
 
 /* ---- рамка с засечками углов ---- */
-.framed{position:relative; background:rgba(21,14,17,.80); border:1px solid var(--gold-dim)}
+.framed{
+  position:relative; background:rgba(12,8,10,.94); border:1px solid var(--gold-dim);
+  box-shadow:0 18px 44px rgba(0,0,0,.55);
+}
 .framed::before,.framed::after{
   content:""; position:absolute; width:14px; height:14px; pointer-events:none;
   border:1px solid var(--gold); opacity:.85;
@@ -165,7 +168,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 /* =================== ШАПКА =================== */
 .top{
   position:sticky; top:0; z-index:50;
-  background:rgba(11,7,9,.86); backdrop-filter:blur(10px);
+  background:rgba(9,6,7,.93); backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(201,164,92,.14);
 }
 .top__in{display:flex; align-items:center; gap:24px; min-height:62px}
@@ -183,7 +186,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 @media(max-width:900px){ .top__nav{display:none} .top__brand{font-size:12px} }
 
 /* =================== ПЕРВЫЙ ЭКРАН =================== */
-.hero{position:relative; overflow:hidden; border-bottom:1px solid rgba(201,164,92,.14)}
+.hero{
+  position:relative; overflow:hidden; border-bottom:1px solid rgba(201,164,92,.14);
+  background:radial-gradient(125% 135% at 24% 52%, rgba(7,4,5,.95) 22%, rgba(7,4,5,.80) 52%, rgba(7,4,5,.42) 100%);
+}
 .hero__glow{
   position:absolute; inset:auto auto 0 -10%; width:70vw; height:70vw; max-width:900px; max-height:900px;
   background:radial-gradient(circle,rgba(122,18,32,.30),transparent 62%);
@@ -229,10 +235,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 
 /* =================== СЕКЦИИ =================== */
 .sec{padding-block:var(--sec)}
-.sec--alt{background:linear-gradient(180deg,rgba(11,7,9,.55),rgba(6,4,5,.86) 42%,rgba(11,7,9,.55))}
+.sec--alt{background:transparent}
 
 /* О спектакле */
 .about{display:grid; grid-template-columns:1.32fr .68fr; gap:clamp(28px,5vw,64px); align-items:start}
+.about__text{padding:clamp(26px,3.4vw,44px)}
 .about p{margin:0 0 20px; max-width:60ch}
 .about p:last-child{margin-bottom:0}
 .about__poster{padding:10px}
@@ -253,7 +260,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 @media(max-width:760px){ .cast{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media(max-width:400px){ .actor__name{font-size:14px; letter-spacing:.1em} }
 .actor{text-align:center}
-.actor__pic{position:relative; overflow:hidden; background:var(--ink-2); aspect-ratio:294/528}
+.actor__pic{position:relative; overflow:hidden; background:#0C080A; aspect-ratio:294/528; box-shadow:0 18px 44px rgba(0,0,0,.6)}
 .actor__pic img{width:100%; height:100%; object-fit:cover; transition:transform .7s ease}
 .actor:hover .actor__pic img{transform:scale(1.045)}
 /* карточки без портрета: та же золотая рамка, что на фото со слайда */
@@ -308,7 +315,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
   display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px;
   background:var(--gold-dim); border:1px solid var(--gold-dim); margin-bottom:36px;
 }
-.fact{background:rgba(21,14,17,.86); padding:22px 16px}
+.fact{background:rgba(16,11,13,.96); padding:22px 16px}
 .fact dt{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
 .fact dd{margin:0; font-family:var(--display); font-size:18px; color:var(--gold-bright); letter-spacing:.04em}
 .tickets .btn--solid{padding:18px 46px; font-size:14px}
@@ -318,7 +325,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .venue__addr{font-family:var(--display); font-size:clamp(21px,2.4vw,27px); line-height:1.5; color:var(--gold-bright); margin:0 0 10px; letter-spacing:.03em}
 .venue__sub{color:var(--muted); margin:0 0 28px}
 .venue__btns{display:flex; flex-wrap:wrap; gap:12px}
-.map{position:relative; min-height:340px; background:rgba(21,14,17,.8); border:1px solid var(--gold-dim); overflow:hidden}
+.map{position:relative; min-height:340px; background:rgba(12,8,10,.94); box-shadow:0 18px 44px rgba(0,0,0,.55); border:1px solid var(--gold-dim); overflow:hidden}
 /* карта Яндекса приходит светлой — разворачиваем её в тёмную под страницу */
 .map iframe{
   position:absolute; inset:0; width:100%; height:100%; border:0;
@@ -341,7 +348,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .contact small{display:block; margin-top:10px; font-family:var(--sans); font-size:12.5px; color:var(--muted); letter-spacing:0}
 
 /* Подвал */
-.foot{border-top:1px solid rgba(201,164,92,.16); background:rgba(6,4,5,.86); padding-block:clamp(44px,6vw,72px)}
+.foot{border-top:1px solid rgba(201,164,92,.16); background:rgba(6,4,5,.92); padding-block:clamp(44px,6vw,72px)}
 .foot__in{display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center}
 .foot__name{font-family:var(--display); font-size:clamp(22px,3vw,30px); letter-spacing:.15em; text-transform:uppercase; color:var(--gold-bright); margin:0 0 12px}
 .foot__meta{margin:0; color:var(--muted); font-size:14.5px; line-height:1.9}
@@ -417,7 +424,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
       <div class="rule left"><i></i></div>
 
       <div class="about">
-        <div>
+        <div class="framed about__text">
           <p>«Сейчас все так живут» — яркая трагикомедия по пьесе Александра Малюгина о мести, любви и поиске правды в мире, где красота стала капиталом, а моральные границы стираются каждый день.</p>
           <p>История трёх подруг начинается с трагической гибели их одноклассницы после пластической операции. Желание восстановить справедливость превращается в остроумное, эмоциональное и напряжённое путешествие по миру, где успех, внешность, деньги и правда давно перепутались между собой.</p>
           <p>Это спектакль о том, как легко потерять себя в погоне за красивой жизнью — и о том, что даже в мире удобной лжи любовь и человечность всё ещё могут оказаться сильнее.</p>
