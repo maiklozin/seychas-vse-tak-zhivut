@@ -311,13 +311,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .tickets{padding:clamp(34px,5vw,58px); text-align:center}
 .tickets .title{margin-bottom:6px}
 .tickets__lede{color:var(--muted); margin:0 auto 34px; max-width:46ch}
+/* Пять клеток фиксированной сеткой, а не auto-fit: при auto-fit последняя
+   клетка оставалась дырой, а длинное слово «Продолжительность» на телефоне
+   вылезало за золотую рамку. Теперь на каждой ширине своё число колонок,
+   последняя клетка добирает остаток строки, подпись ужимается и переносится. */
 .facts{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px;
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px;
   background:var(--gold-dim); border:1px solid var(--gold-dim); margin-bottom:36px;
 }
-.fact{background:rgba(16,11,13,.96); padding:22px 16px}
-.fact dt{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+.fact{background:rgba(16,11,13,.96); padding:22px 16px; min-width:0}
+.fact dt{
+  font-size:clamp(9.5px,1.1vw,11px); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:8px; overflow-wrap:anywhere;
+}
 .fact dd{margin:0; font-family:var(--display); font-size:18px; color:var(--gold-bright); letter-spacing:.04em}
+@media(max-width:900px){
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fact:last-child{grid-column:span 2}
+}
+@media(max-width:600px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact{padding:18px 12px}
+  .fact dt{font-size:9.5px; letter-spacing:.05em}
+  .fact dd{font-size:16px}
+}
 .tickets .btn--solid{padding:18px 46px; font-size:14px}
 
 /* Где проходит */
@@ -382,6 +399,76 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .fab--top.show{opacity:1; transform:none; pointer-events:auto}
 @media(max-width:520px){ .fab{width:46px; height:46px} .fabs{right:12px; gap:8px} }
 
+/* =================== ПРОСМОТР ФОТО ВО ВЕСЬ ЭКРАН ===================
+   Все снимки открываются в ОДНОЙ И ТОЙ ЖЕ вертикальной рамке 9:16 —
+   так карточки актёров, афиша и кадр со сцены выглядят одинаково.
+   Внутри рамки картинка вписывается целиком (object-fit:contain),
+   ничего не обрезается. */
+.zoomable{cursor:zoom-in}
+.actor__pic .zoomable{cursor:zoom-in}
+.lb[hidden]{display:none}
+.lb{
+  position:fixed; inset:0; z-index:120;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:14px; padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));
+  background:rgba(5,3,4,.94); backdrop-filter:blur(8px);
+  opacity:0; transition:opacity .22s ease;
+}
+.lb.open{opacity:1}
+.lb__frame{
+  position:relative; aspect-ratio:9/16; height:min(82vh,calc(100vw*16/9));
+  max-width:100%; background:#0C080A;
+  border:1px solid var(--gold-dim); box-shadow:0 26px 70px rgba(0,0,0,.75);
+  overflow:hidden; touch-action:pan-y;
+}
+.lb__frame::before,.lb__frame::after{
+  content:""; position:absolute; width:18px; height:18px; border:1px solid var(--gold); opacity:.7;
+}
+.lb__frame::before{top:8px; left:8px; border-right:0; border-bottom:0}
+.lb__frame::after{bottom:8px; right:8px; border-left:0; border-top:0}
+/* размытая копия того же снимка заполняет поля рамки — так широкий кадр
+   со сцены не висит в пустой коробке, а рамка у всех фото одна и та же */
+.lb__bg{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:blur(26px) brightness(.42) saturate(.85); transform:scale(1.15);
+  opacity:0; transition:opacity .3s ease;
+}
+.lb__bg.ready{opacity:1}
+.lb__img{
+  position:relative; z-index:1;
+  width:100%; height:100%; object-fit:contain; display:block;
+  opacity:0; transition:opacity .25s ease;
+}
+.lb__img.ready{opacity:1}
+.lb__cap{
+  margin:0; text-align:center; color:var(--gold-bright);
+  font-family:var(--display); font-size:16px; letter-spacing:.14em; text-transform:uppercase;
+}
+.lb__cap b{font-weight:400}
+.lb__cap span{display:block; margin-top:4px; font-family:var(--sans); font-size:12px; letter-spacing:.18em; color:var(--muted)}
+.lb__btn{
+  position:absolute; z-index:2; display:grid; place-items:center; cursor:pointer;
+  width:48px; height:48px; border-radius:50%;
+  border:1px solid var(--gold); background:rgba(9,6,7,.86); color:var(--gold-bright);
+  transition:background .2s,color .2s;
+}
+.lb__btn:hover{background:var(--gold); color:#140D06}
+.lb__close{top:calc(14px + env(safe-area-inset-top,0px)); right:14px}
+.lb__nav{top:50%; transform:translateY(-50%)}
+.lb__prev{left:max(14px,3vw)}
+.lb__next{right:max(14px,3vw)}
+@media(max-width:560px){
+  .lb__frame{height:min(74vh,calc(100vw*16/9))}
+  .lb__btn{width:42px; height:42px}
+  .lb__nav{top:auto; bottom:calc(14px + env(safe-area-inset-bottom,0px)); transform:none}
+  .lb__prev{left:14px}
+  .lb__next{right:14px}
+  .lb__cap{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lb,.lb__img{transition:none}
+}
+
 /* появление при прокрутке */
 .rise{opacity:0; transform:translateY(22px); transition:opacity .8s ease,transform .8s ease}
 .rise.in{opacity:1; transform:none}
@@ -433,7 +520,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
       </div>
 
       <div class="hero__art">
-        <img src="assets/hero-cast.jpg" alt="Сцена из спектакля: три героини и пластический хирург" width="1600" height="1424" fetchpriority="high">
+        <img class="zoomable" src="assets/hero-cast.jpg" alt="Сцена из спектакля: три героини и пластический хирург" width="1600" height="1424" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -452,7 +539,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
           <p>Это спектакль о том, как легко потерять себя в погоне за красивой жизнью — и о том, что даже в мире удобной лжи любовь и человечность всё ещё могут оказаться сильнее.</p>
         </div>
         <figure class="framed about__poster">
-          <img src="assets/poster.jpg" alt="Афиша спектакля «Сейчас все так живут»" width="1200" height="1789" loading="lazy">
+          <img class="zoomable" src="assets/poster.jpg" alt="Афиша спектакля «Сейчас все так живут»" width="1200" height="1789" loading="lazy">
         </figure>
       </div>
     </div>
@@ -495,19 +582,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 
       <div class="cast">
         <figure class="actor rise">
-          <div class="actor__pic"><img src="assets/cast-sysoeva.jpg" alt="Надежда Сысоева" width="588" height="1056" loading="lazy"></div>
+          <div class="actor__pic"><img class="zoomable" src="assets/cast-sysoeva.jpg" alt="Надежда Сысоева" width="588" height="1056" loading="lazy"></div>
           <figcaption class="actor__name">Надежда<br>Сысоева</figcaption>
         </figure>
         <figure class="actor rise">
-          <div class="actor__pic"><img src="assets/cast-malakhova.jpg" alt="Женя Малахова" width="588" height="1056" loading="lazy"></div>
+          <div class="actor__pic"><img class="zoomable" src="assets/cast-malakhova.jpg" alt="Женя Малахова" width="588" height="1056" loading="lazy"></div>
           <figcaption class="actor__name">Женя<br>Малахова</figcaption>
         </figure>
         <figure class="actor rise">
-          <div class="actor__pic"><img src="assets/cast-kuznetsova.jpg" alt="Агния Кузнецова" width="588" height="1056" loading="lazy"></div>
+          <div class="actor__pic"><img class="zoomable" src="assets/cast-kuznetsova.jpg" alt="Агния Кузнецова" width="588" height="1056" loading="lazy"></div>
           <figcaption class="actor__name">Агния<br>Кузнецова</figcaption>
         </figure>
         <figure class="actor rise">
-          <div class="actor__pic"><img src="assets/cast-gasparyan.jpg" alt="Игорь Гаспарян" width="588" height="1056" loading="lazy"></div>
+          <div class="actor__pic"><img class="zoomable" src="assets/cast-gasparyan.jpg" alt="Игорь Гаспарян" width="588" height="1056" loading="lazy"></div>
           <figcaption class="actor__name">Игорь<br>Гаспарян</figcaption>
         </figure>
         <figure class="actor rise">
@@ -659,6 +746,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
   </button>
 </div>
 
+<!-- просмотр фото во весь экран: одна рамка 9:16 на все снимки -->
+<div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+  <button class="lb__btn lb__close" type="button" data-lb="close" aria-label="Закрыть просмотр">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lb__btn lb__nav lb__prev" type="button" data-lb="prev" aria-label="Предыдущее фото">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lb__btn lb__nav lb__next" type="button" data-lb="next" aria-label="Следующее фото">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <div class="lb__frame">
+    <img class="lb__bg" alt="" aria-hidden="true">
+    <img class="lb__img" alt="">
+  </div>
+  <p class="lb__cap"><b class="lb__title"></b><span class="lb__count"></span></p>
+</div>
+
 <footer class="foot">
   <div class="wrap">
     <div class="foot__in">
@@ -690,6 +795,108 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
   top.addEventListener('click', function(){
     scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
+})();
+
+// Просмотр фото во весь экран. Все снимки страницы показываются в одной
+// вертикальной рамке 9:16, листаются стрелками, свайпом и клавишами,
+// закрываются крестиком, фоном, Esc и свайпом вниз.
+(function(){
+  var box = document.getElementById('lightbox');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.zoomable'));
+  if (!box || !shots.length) return;
+
+  var img = box.querySelector('.lb__img');
+  var bg = box.querySelector('.lb__bg');
+  var title = box.querySelector('.lb__title');
+  var count = box.querySelector('.lb__count');
+  var closeBtn = box.querySelector('.lb__close');
+  var navs = box.querySelectorAll('.lb__nav');
+  var at = 0, back = null;
+
+  if (shots.length < 2) {
+    Array.prototype.forEach.call(navs, function(el){ el.style.display = 'none'; });
+  }
+
+  shots.forEach(function(el, i){
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    if (!el.title) el.title = 'Открыть фото';
+    el.addEventListener('click', function(){ open(i); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+    });
+  });
+
+  function show(i){
+    at = (i + shots.length) % shots.length;
+    var src = shots[at];
+    img.classList.remove('ready');
+    bg.classList.remove('ready');
+    img.src = bg.src = src.currentSrc || src.src;
+    img.alt = src.alt || '';
+    title.textContent = src.alt || '';
+    count.textContent = shots.length > 1 ? (at + 1) + ' / ' + shots.length : '';
+    if (img.complete) { img.classList.add('ready'); bg.classList.add('ready'); }
+  }
+  img.addEventListener('load', function(){ img.classList.add('ready'); bg.classList.add('ready'); });
+
+  function open(i){
+    back = document.activeElement;
+    show(i);
+    box.hidden = false;
+    // страница под просмотром не должна ехать; ширину полосы прокрутки
+    // компенсируем отступом, иначе на компьютере вёрстка дёргается вбок
+    var bar = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    if (bar > 0) document.body.style.paddingRight = bar + 'px';
+    requestAnimationFrame(function(){ box.classList.add('open'); });
+    closeBtn.focus();
+  }
+  function close(){
+    box.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+    setTimeout(function(){
+      box.hidden = true;
+      img.removeAttribute('src'); bg.removeAttribute('src');
+    }, 200);
+    if (back && back.focus) back.focus();
+  }
+
+  box.addEventListener('click', function(e){
+    var act = e.target.closest ? e.target.closest('[data-lb]') : null;
+    if (act) {
+      var what = act.getAttribute('data-lb');
+      if (what === 'close') return close();
+      return show(at + (what === 'next' ? 1 : -1));
+    }
+    // клик по тёмному фону (мимо рамки) — закрыть
+    if (!e.target.closest('.lb__frame')) close();
+  });
+
+  addEventListener('keydown', function(e){
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') show(at + 1);
+    else if (e.key === 'ArrowLeft') show(at - 1);
+  });
+
+  // свайпы на телефоне: вбок — листать, вниз — закрыть
+  var x0 = 0, y0 = 0, live = false;
+  box.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) { live = false; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; live = true;
+  }, { passive: true });
+  box.addEventListener('touchend', function(e){
+    if (!live) return;
+    live = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+    else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
+  }, { passive: true });
 })();
 
 (function(){
