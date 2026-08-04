@@ -211,13 +211,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
   position:relative; display:grid; grid-template-columns:1.02fr .98fr; align-items:center;
   gap:clamp(24px,4vw,56px); padding-block:clamp(40px,7vw,84px);
 }
-/* логотип снят с афиши: режим lighten растворяет его тёмную подложку в фоне страницы */
-.hero__logo{width:min(100%,560px); margin:0 0 22px; mix-blend-mode:lighten}
+/* Логотип снят с афиши. Раньше это был JPEG с чёрной подложкой, растворённой
+   режимом lighten; на айфоне режим не срабатывал и вокруг надписи стоял чёрный
+   прямоугольник поверх дуба. Теперь PNG с настоящей прозрачностью — смешивание
+   не нужно и картинка одинакова во всех браузерах. */
+.hero__logo{width:min(100%,560px); margin:0 0 22px}
 .hero__tag{
   font-family:var(--display); font-size:clamp(15px,1.7vw,19px); font-style:italic;
   color:var(--gold); letter-spacing:.03em; margin:0 0 26px; max-width:34ch;
 }
-.hero__dates{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px}
+/* Плашки дат и кнопки — равными долями сеткой, а не по ширине текста:
+   при flex «13 октября» и «27 октября» получались разной ширины и колонка
+   выглядела рваной (оператор 2026-08-04: «хочется чтобы вёрстка была ровная»). */
+.hero__dates{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:22px; max-width:520px}
 .hero__date{
   display:flex; flex-direction:column; gap:2px; padding:12px 20px;
   border:1px solid var(--gold-dim); background:rgba(21,14,17,.7);
@@ -226,7 +232,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .hero__date span{font-size:11px; letter-spacing:.19em; text-transform:uppercase; color:var(--muted); font-variant-numeric:tabular-nums}
 .hero__meta{font-size:14px; color:var(--muted); margin:0 0 30px; letter-spacing:.04em}
 .hero__meta em{font-style:normal; color:var(--bordo); font-weight:700; margin-left:8px}
-.hero__cta{display:flex; flex-wrap:wrap; gap:12px}
+.hero__cta{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; max-width:520px}
+/* На телефоне две кнопки в ряд ужимаются так, что «Купить билет» ломается на две
+   строки. Ставим их одна под другой во всю ширину — ровно и легче попасть пальцем.
+   Подписи в плашках дат чуть ужимаем, чтобы «второй показ» влезал в строку. */
+@media(max-width:480px){
+  .hero__cta{grid-template-columns:1fr; max-width:none}
+  .hero__date{padding:12px 14px}
+  .hero__date span{font-size:10px; letter-spacing:.1em}
+}
+/* до 400px «второй показ» не влезал в строку и правая плашка становилась выше:
+   ставим даты столбиком во всю ширину — так же ровно, как кнопки под ними */
+@media(max-width:400px){ .hero__dates{grid-template-columns:1fr; max-width:none} }
 .hero__art{position:relative; margin-right:min(calc(var(--gut)*-1),calc((var(--wrap) - 100vw)/2))}
 .hero__art img{
   width:100%;
@@ -369,7 +386,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .venue{display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(24px,4vw,48px); align-items:stretch}
 .venue__addr{font-family:var(--display); font-size:clamp(21px,2.4vw,27px); line-height:1.5; color:var(--gold-bright); margin:0 0 10px; letter-spacing:.03em}
 .venue__sub{color:var(--muted); margin:0 0 28px}
-.venue__btns{display:flex; flex-wrap:wrap; gap:12px}
+/* две кнопки одинаковой ширины — по той же причине, что плашки дат в первом экране */
+.venue__btns{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; max-width:640px}
+@media(max-width:560px){ .venue__btns{grid-template-columns:1fr} }
 .map{position:relative; min-height:340px; background:rgba(12,8,10,.94); box-shadow:0 18px 44px rgba(0,0,0,.55); border:1px solid var(--gold-dim); overflow:hidden}
 /* карта Яндекса приходит светлой — разворачиваем её в тёмную под страницу */
 .map iframe{
@@ -535,7 +554,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__in">
       <div class="hero__text">
-        <img class="hero__logo" src="assets/logotype.jpg" alt="Сейчас все так живут" width="1500" height="429">
+        <!-- logotype.webp — надпись с прозрачным фоном (исходник с чёрной подложкой
+             остался рядом как logotype.jpg, из него она и вырезана по яркости) -->
+        <img class="hero__logo" src="assets/logotype.webp" alt="Сейчас все так живут" width="1200" height="343">
         <p class="hero__tag">Трагикомедия о красоте, цене успеха, женской дружбе и мире, где внешность стала капиталом.</p>
 
         <div class="hero__dates">
