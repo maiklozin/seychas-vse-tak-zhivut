@@ -97,7 +97,11 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+/* у <figure> в браузере свои поля по 40px с боков: карточки актёров и афиша
+   в «О спектакле» из-за них были уже своей колонки, а на 320px ужимались до 53px */
+figure{margin:0}
+/* шапка липкая (63px) — переход по якорю не должен прятать заголовок секции под ней */
+html{scroll-behavior:smooth; scroll-padding-top:80px}
 body{
   margin:0; background:var(--ink); color:var(--cream);
   font-family:var(--sans); font-size:17px; line-height:1.62;
@@ -184,6 +188,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .top__nav a:hover{color:var(--gold-bright)}
 .top .btn{padding:11px 20px; font-size:11px}
 @media(max-width:900px){ .top__nav{display:none} .top__brand{font-size:12px} }
+/* на очень узких экранах (320px, старые iPhone SE) название + кнопка не влезали
+   в строку шапки и вылезали за правый край — ужимаем обе */
+@media(max-width:400px){
+  .top__in{gap:12px; min-height:58px}
+  .top__brand{font-size:10.5px; letter-spacing:.12em}
+  .top .btn{padding:10px 13px; font-size:10px; letter-spacing:.1em}
+}
 
 /* =================== ПЕРВЫЙ ЭКРАН =================== */
 .hero{
@@ -231,6 +242,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
     mask-image:linear-gradient(180deg,#000 58%,transparent);
   }
   .hero__logo{margin-top:-14%}
+}
+/* Телефон, повёрнутый набок: экран высотой 320-420px целиком занимала картинка,
+   а название и даты уходили под сгиб. Подрезаем кадр по высоте. */
+@media(max-width:900px) and (max-height:520px) and (orientation:landscape){
+  .hero__art img{height:42vh; object-fit:cover; object-position:center 18%}
+  .hero__logo{margin-top:-4%; max-width:52%}
+  .hero__in{padding-block:14px 30px}
 }
 
 /* =================== СЕКЦИИ =================== */
@@ -337,6 +355,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
   .fact dt{font-size:9.5px; letter-spacing:.05em}
   .fact dd{font-size:16px}
 }
+/* На узких телефонах (360-400) слово «Продолжительность» рвалось посередине:
+   рамка билетов съедала по 34px с каждой стороны. Ужимаем поля и разрядку —
+   слово встаёт в строку целиком. */
+@media(max-width:420px){
+  .tickets{padding:26px 14px}
+  .fact{padding:16px 9px}
+  .fact dt{font-size:9px; letter-spacing:0}
+}
 .tickets .btn--solid{padding:18px 46px; font-size:14px}
 
 /* Где проходит */
@@ -362,7 +388,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .contact{padding:30px 26px}
 .contact dt{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:12px}
 .contact dd{margin:0; font-family:var(--display); font-size:22px; letter-spacing:.05em; color:var(--cream)}
-.contact dd a{text-decoration:none; border-bottom:1px solid var(--gold-dim); transition:border-color .2s}
+/* номер телефона не разрывать между строк — на 360px «+7 916 167» и «2092»
+   расползались по двум строкам и читались как два разных числа */
+.contact dd a{text-decoration:none; border-bottom:1px solid var(--gold-dim); transition:border-color .2s; white-space:nowrap}
 .contact dd a:hover{border-color:var(--gold)}
 .contact small{display:block; margin-top:10px; font-family:var(--sans); font-size:12.5px; color:var(--muted); letter-spacing:0}
 .contact__msg{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
@@ -381,6 +409,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
   display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:space-between;
 }
 @media(max-width:700px){ .foot__in{grid-template-columns:1fr} }
+/* подпись в подвале уходила под плавающие кнопки справа — отодвигаем */
+@media(max-width:640px){ .foot__sign{padding-right:64px} }
 
 /* =================== ПЛАВАЮЩИЕ КНОПКИ СПРАВА ВНИЗУ =================== */
 .fabs{
@@ -522,7 +552,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
       </div>
 
       <div class="hero__art">
-        <img src="assets/hero-cast.jpg" alt="Сцена из спектакля: три героини и пластический хирург" width="1600" height="1424" fetchpriority="high">
+        <img src="assets/hero-cast.jpg" alt="Сцена из спектакля: три героини и пластический хирург" width="1600" height="1442" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -541,7 +571,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
           <p>Это спектакль о том, как легко потерять себя в погоне за красивой жизнью — и о том, что даже в мире удобной лжи любовь и человечность всё ещё могут оказаться сильнее.</p>
         </div>
         <figure class="framed about__poster">
-          <img src="assets/poster.jpg" alt="Афиша спектакля «Сейчас все так живут»" width="1200" height="1789" loading="lazy">
+          <img src="assets/poster.jpg" alt="Афиша спектакля «Сейчас все так живут»" width="851" height="1280" loading="lazy">
         </figure>
       </div>
     </div>
