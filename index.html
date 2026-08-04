@@ -402,10 +402,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 @media(max-width:520px){ .fab{width:46px; height:46px} .fabs{right:12px; gap:8px} }
 
 /* =================== ПРОСМОТР ФОТО ВО ВЕСЬ ЭКРАН ===================
-   Все снимки открываются в ОДНОЙ И ТОЙ ЖЕ вертикальной рамке 9:16 —
-   так карточки актёров, афиша и кадр со сцены выглядят одинаково.
-   Внутри рамки картинка вписывается целиком (object-fit:contain),
-   ничего не обрезается. */
+   Увеличиваются ТОЛЬКО четыре карточки актёров (оператор 2026-08-04:
+   «остальные фото как есть»). Афиша и кадр со сцены по клику не
+   открываются. Рамка просмотра — вертикальная 9:16, снимок внутри
+   вписывается целиком (object-fit:contain), ничего не обрезается. */
 .zoomable{cursor:zoom-in}
 .actor__pic .zoomable{cursor:zoom-in}
 .lb[hidden]{display:none}
@@ -522,7 +522,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
       </div>
 
       <div class="hero__art">
-        <img class="zoomable" src="assets/hero-cast.jpg" alt="Сцена из спектакля: три героини и пластический хирург" width="1600" height="1424" fetchpriority="high">
+        <img src="assets/hero-cast.jpg" alt="Сцена из спектакля: три героини и пластический хирург" width="1600" height="1424" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -541,7 +541,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
           <p>Это спектакль о том, как легко потерять себя в погоне за красивой жизнью — и о том, что даже в мире удобной лжи любовь и человечность всё ещё могут оказаться сильнее.</p>
         </div>
         <figure class="framed about__poster">
-          <img class="zoomable" src="assets/poster.jpg" alt="Афиша спектакля «Сейчас все так живут»" width="1200" height="1789" loading="lazy">
+          <img src="assets/poster.jpg" alt="Афиша спектакля «Сейчас все так живут»" width="1200" height="1789" loading="lazy">
         </figure>
       </div>
     </div>
