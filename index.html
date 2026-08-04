@@ -103,6 +103,15 @@ body{
   font-family:var(--sans); font-size:17px; line-height:1.62;
   -webkit-font-smoothing:antialiased; overflow-x:hidden;
 }
+/* Подложка «тёмный дуб»: стоит неподвижно, страница едет поверх неё.
+   Сделано отдельным фиксированным слоем, а не background-attachment:fixed —
+   тот на айфонах либо дёргается, либо не работает вовсе. */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(rgba(11,7,9,.34),rgba(11,7,9,.34)),
+    var(--ink) url("assets/oak.jpg") center/cover no-repeat;
+}
 img{max-width:100%; height:auto; display:block}
 a{color:inherit}
 
@@ -128,7 +137,7 @@ h2.title{
 .rule.left::before{display:none}
 
 /* ---- рамка с засечками углов ---- */
-.framed{position:relative; background:var(--ink-2); border:1px solid var(--gold-dim)}
+.framed{position:relative; background:rgba(21,14,17,.80); border:1px solid var(--gold-dim)}
 .framed::before,.framed::after{
   content:""; position:absolute; width:14px; height:14px; pointer-events:none;
   border:1px solid var(--gold); opacity:.85;
@@ -220,7 +229,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 
 /* =================== СЕКЦИИ =================== */
 .sec{padding-block:var(--sec)}
-.sec--alt{background:linear-gradient(180deg,var(--ink),#0E090B 40%,var(--ink))}
+.sec--alt{background:linear-gradient(180deg,rgba(11,7,9,.55),rgba(6,4,5,.86) 42%,rgba(11,7,9,.55))}
 
 /* О спектакле */
 .about{display:grid; grid-template-columns:1.32fr .68fr; gap:clamp(28px,5vw,64px); align-items:start}
@@ -299,7 +308,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
   display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px;
   background:var(--gold-dim); border:1px solid var(--gold-dim); margin-bottom:36px;
 }
-.fact{background:var(--ink-2); padding:22px 16px}
+.fact{background:rgba(21,14,17,.86); padding:22px 16px}
 .fact dt{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
 .fact dd{margin:0; font-family:var(--display); font-size:18px; color:var(--gold-bright); letter-spacing:.04em}
 .tickets .btn--solid{padding:18px 46px; font-size:14px}
@@ -309,7 +318,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .venue__addr{font-family:var(--display); font-size:clamp(21px,2.4vw,27px); line-height:1.5; color:var(--gold-bright); margin:0 0 10px; letter-spacing:.03em}
 .venue__sub{color:var(--muted); margin:0 0 28px}
 .venue__btns{display:flex; flex-wrap:wrap; gap:12px}
-.map{position:relative; min-height:340px; background:var(--ink-2); border:1px solid var(--gold-dim); overflow:hidden}
+.map{position:relative; min-height:340px; background:rgba(21,14,17,.8); border:1px solid var(--gold-dim); overflow:hidden}
 /* карта Яндекса приходит светлой — разворачиваем её в тёмную под страницу */
 .map iframe{
   position:absolute; inset:0; width:100%; height:100%; border:0;
@@ -332,7 +341,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright); outli
 .contact small{display:block; margin-top:10px; font-family:var(--sans); font-size:12.5px; color:var(--muted); letter-spacing:0}
 
 /* Подвал */
-.foot{border-top:1px solid rgba(201,164,92,.16); background:#080506; padding-block:clamp(44px,6vw,72px)}
+.foot{border-top:1px solid rgba(201,164,92,.16); background:rgba(6,4,5,.86); padding-block:clamp(44px,6vw,72px)}
 .foot__in{display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center}
 .foot__name{font-family:var(--display); font-size:clamp(22px,3vw,30px); letter-spacing:.15em; text-transform:uppercase; color:var(--gold-bright); margin:0 0 12px}
 .foot__meta{margin:0; color:var(--muted); font-size:14.5px; line-height:1.9}
